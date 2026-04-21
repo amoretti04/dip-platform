@@ -1,0 +1,42 @@
+source_id: france-le-monde-economie
+name: Le Monde Economie
+country: France
+language: fr
+tier: 3
+category: Business News
+connector: unknown
+base_url: https://www.lemonde.fr/economie
+fetch_mode: Article crawl + sitemap/RSS discovery
+schedule:
+  interval_minutes: null
+  sla_hours: 24
+  raw: Daily / SLA 24h
+  timezone: Europe/Brussels
+politeness:
+  anti_bot_risk: Medium
+  respect_robots: true
+  min_delay_s: 3
+  max_delay_s: 8
+  concurrency: 1
+parser:
+  route: unknown
+  hint: Article parser + NER classifier + dedupe
+legal_review_status: required
+owner: team-ingest-core
+on_failure:
+  action: alert_and_isolate
+keyword_pack:
+  original:
+  - redressement judiciaire
+  - liquidation judiciaire
+  - sauvegarde
+  - distressed sale
+  - turnaround
+  raw: redressement judiciaire; liquidation judiciaire; sauvegarde; distressed sale;
+    turnaround
+document_collection_profile: notice page; source PDF/attachment; article PDF/html
+  snapshot; linked court docs; advisor mandate pages
+company_info_profile: company name; registration no.; jurisdiction; sector; status;
+  registered office; management/advisor names; financing situation; buyer/investor
+  references
+release_wave: release_1

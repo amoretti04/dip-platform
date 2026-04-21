@@ -1,0 +1,41 @@
+source_id: netherlands-kamer-van-koophandel-kvk
+name: Kamer van Koophandel (KVK)
+country: Netherlands
+language: nl
+tier: 1
+category: Company Registry
+connector: http_scrape
+base_url: https://www.kvk.nl
+fetch_mode: Search/listing portal + linked notice/PDF fetch
+schedule:
+  interval_minutes: null
+  sla_hours: 12
+  raw: 2x daily / SLA 12h
+  timezone: Europe/Brussels
+politeness:
+  anti_bot_risk: High
+  respect_robots: true
+  min_delay_s: 3
+  max_delay_s: 8
+  concurrency: 1
+parser:
+  route: mixed
+  hint: Template HTML parser + PDF/notice parser + OCR fallback
+legal_review_status: required
+owner: team-ingest-core
+on_failure:
+  action: alert_and_isolate
+keyword_pack:
+  original:
+  - faillissement
+  - surseance van betaling
+  - WHOA
+  - insolvency flag
+  - company status
+  raw: faillissement; surseance van betaling; WHOA; insolvency flag; company status
+document_collection_profile: notice page; source PDF/attachment; company extract;
+  insolvency filing extract; accounts/annual filing
+company_info_profile: company name; registration no.; jurisdiction; sector; status;
+  registered office; directors; shareholders/ownership; financial filing refs; insolvency
+  markers
+release_wave: release_1

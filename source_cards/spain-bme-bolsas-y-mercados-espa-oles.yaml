@@ -1,0 +1,42 @@
+source_id: spain-bme-bolsas-y-mercados-espa-oles
+name: BME – Bolsas y Mercados Españoles
+country: Spain
+language: es/en
+tier: 2
+category: Stock Exchange
+connector: http_scrape
+base_url: https://www.bolsasymercados.es
+fetch_mode: Search/listing portal + linked notice/PDF fetch
+schedule:
+  interval_minutes: 240
+  sla_hours: 8
+  raw: Every 4h / SLA 8h
+  timezone: Europe/Brussels
+politeness:
+  anti_bot_risk: Low–Medium
+  respect_robots: true
+  min_delay_s: 3
+  max_delay_s: 8
+  concurrency: 1
+parser:
+  route: mixed
+  hint: Template HTML parser + PDF/notice parser + OCR fallback
+legal_review_status: pending
+owner: team-ingest-core
+on_failure:
+  action: alert_and_isolate
+keyword_pack:
+  original:
+  - concurso de acreedores
+  - reestructuración
+  - unidad productiva
+  - bankruptcy
+  - insolvency
+  - restructuring
+  raw: concurso de acreedores; reestructuración; unidad productiva; bankruptcy; insolvency;
+    restructuring
+document_collection_profile: notice page; source PDF/attachment; regulatory filing;
+  issuer announcement; presentation/press release
+company_info_profile: company name; registration no.; jurisdiction; sector; status;
+  registered office; ticker/issuer id; disclosure type; capital structure references
+release_wave: release_1

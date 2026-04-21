@@ -1,0 +1,41 @@
+source_id: germany-amtsgericht-frankfurt-oder-insolvenzgericht
+name: Amtsgericht Frankfurt (Oder) – Insolvenzgericht
+country: Germany
+language: de
+tier: 3
+category: Insolvency Court
+connector: http_scrape
+base_url: https://www.justiz.de/onlinedienste/insolvenzbekanntmachungen/index.php
+fetch_mode: Search/listing portal + linked notice/PDF fetch
+schedule:
+  interval_minutes: null
+  sla_hours: 48
+  raw: Daily / SLA 48h
+  timezone: Europe/Brussels
+politeness:
+  anti_bot_risk: Low–Medium
+  respect_robots: true
+  min_delay_s: 3
+  max_delay_s: 8
+  concurrency: 1
+parser:
+  route: mixed
+  hint: Template HTML parser + PDF/notice parser + OCR fallback
+legal_review_status: required
+owner: team-ingest-core
+on_failure:
+  action: alert_and_isolate
+keyword_pack:
+  original:
+  - insolvenz
+  - insolvenzantrag
+  - eigenverwaltung
+  - administrator
+  - sale of business
+  raw: insolvenz; insolvenzantrag; eigenverwaltung; administrator; sale of business
+document_collection_profile: notice page; source PDF/attachment; filing notice; appointment
+  order; hearing notice; sale order/process docs; creditor notice
+company_info_profile: company name; registration no.; jurisdiction; sector; status;
+  registered office; debtor legal form; case no.; administrator/trustee; hearing/procedure
+  dates
+release_wave: release_1

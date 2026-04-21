@@ -1,0 +1,40 @@
+source_id: italy-ministero-dello-sviluppo-economico-amministrazione-straordinaria
+name: Ministero dello Sviluppo Economico – Amministrazione Straordinaria
+country: Italy
+language: it
+tier: 1
+category: Government – Large-company Insolvency
+connector: http_scrape
+base_url: https://www.mimit.gov.it/it/impresa/gestione-delle-crisi-di-impresa
+fetch_mode: Search/listing portal + linked notice/PDF fetch
+schedule:
+  interval_minutes: 240
+  sla_hours: 8
+  raw: Every 4h / SLA 8h
+  timezone: Europe/Brussels
+politeness:
+  anti_bot_risk: Low–Medium
+  respect_robots: true
+  min_delay_s: 3
+  max_delay_s: 8
+  concurrency: 1
+parser:
+  route: mixed
+  hint: Template HTML parser + PDF/notice parser + OCR fallback
+legal_review_status: required
+owner: team-ingest-core
+on_failure:
+  action: alert_and_isolate
+keyword_pack:
+  original:
+  - fallimento
+  - liquidazione giudiziale
+  - concordato preventivo
+  - administrator
+  - sale of business
+  raw: fallimento; liquidazione giudiziale; concordato preventivo; administrator;
+    sale of business
+document_collection_profile: notice page; source PDF/attachment
+company_info_profile: company name; registration no.; jurisdiction; sector; status;
+  registered office
+release_wave: release_1

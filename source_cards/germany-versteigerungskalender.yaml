@@ -1,0 +1,41 @@
+source_id: germany-versteigerungskalender
+name: Versteigerungskalender
+country: Germany
+language: de
+tier: 2
+category: Auction Aggregator
+connector: unknown
+base_url: https://www.versteigerungskalender.de
+fetch_mode: Marketplace crawl + detail pages + attachment downloader
+schedule:
+  interval_minutes: 720
+  sla_hours: 24
+  raw: Every 12h / SLA 24h
+  timezone: Europe/Brussels
+politeness:
+  anti_bot_risk: High
+  respect_robots: true
+  min_delay_s: 3
+  max_delay_s: 8
+  concurrency: 1
+parser:
+  route: unknown
+  hint: Listing parser + detail-page extractor + attachment parser
+legal_review_status: pending
+owner: team-ingest-core
+on_failure:
+  action: alert_and_isolate
+keyword_pack:
+  original:
+  - insolvenz
+  - insolvenzantrag
+  - eigenverwaltung
+  - going concern
+  - bid deadline
+  raw: insolvenz; insolvenzantrag; eigenverwaltung; going concern; bid deadline
+document_collection_profile: notice page; source PDF/attachment; teaser/IM; bid rules;
+  asset/business list; Q&A/addenda
+company_info_profile: company name; registration no.; jurisdiction; sector; status;
+  registered office; business description; locations/assets; employee/revenue clues;
+  sale contact
+release_wave: release_1

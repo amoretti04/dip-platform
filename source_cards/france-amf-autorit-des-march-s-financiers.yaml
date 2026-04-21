@@ -1,0 +1,41 @@
+source_id: france-amf-autorit-des-march-s-financiers
+name: AMF – Autorité des marchés financiers
+country: France
+language: fr/en
+tier: 1
+category: Securities Regulator
+connector: unknown
+base_url: https://www.amf-france.org
+fetch_mode: HTML site crawl + linked document fetch
+schedule:
+  interval_minutes: 360
+  sla_hours: 12
+  raw: Every 6h / SLA 12h
+  timezone: Europe/Brussels
+politeness:
+  anti_bot_risk: Medium
+  respect_robots: true
+  min_delay_s: 3
+  max_delay_s: 8
+  concurrency: 1
+parser:
+  route: html
+  hint: Rule-based HTML parser + linked document extractor
+legal_review_status: pending
+owner: team-ingest-core
+on_failure:
+  action: alert_and_isolate
+keyword_pack:
+  original:
+  - redressement judiciaire
+  - liquidation judiciaire
+  - sauvegarde
+  - bankruptcy
+  - insolvency
+  - restructuring
+  raw: redressement judiciaire; liquidation judiciaire; sauvegarde; bankruptcy; insolvency;
+    restructuring
+document_collection_profile: notice page; source PDF/attachment
+company_info_profile: company name; registration no.; jurisdiction; sector; status;
+  registered office
+release_wave: release_1

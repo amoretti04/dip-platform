@@ -1,0 +1,27 @@
+{
+  "title": "DIP Source Health",
+  "schemaVersion": 39,
+  "version": 1,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Average Lag (minutes)",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 6},
+      "targets": [{"expr": "avg(dip_source_minutes_since_last_success)", "refId": "A"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Freshness by Source",
+      "gridPos": {"x": 8, "y": 0, "w": 16, "h": 8},
+      "targets": [{"expr": "dip_source_minutes_since_last_success", "refId": "A"}]
+    },
+    {
+      "type": "table",
+      "title": "Source Freshness Status",
+      "gridPos": {"x": 0, "y": 8, "w": 24, "h": 10},
+      "targets": [{"expr": "dip_source_freshness_status", "refId": "A", "format": "table"}]
+    }
+  ],
+  "refresh": "30s",
+  "time": {"from": "now-6h", "to": "now"}
+}

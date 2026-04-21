@@ -1,0 +1,43 @@
+source_id: switzerland-steigerungsamt-shab-auctions-officials
+name: SteigerungsAmt / SHAB auctions (officials)
+country: Switzerland
+language: de/fr/it
+tier: 1
+category: Official Auctions Portal
+connector: unknown
+base_url: https://www.shab.ch/shabforms/servlet/Search
+fetch_mode: Marketplace crawl + detail pages + attachment downloader
+schedule:
+  interval_minutes: 240
+  sla_hours: 8
+  raw: Every 4h / SLA 8h
+  timezone: Europe/Brussels
+politeness:
+  anti_bot_risk: High
+  respect_robots: true
+  min_delay_s: 3
+  max_delay_s: 8
+  concurrency: 1
+parser:
+  route: mixed
+  hint: Template HTML parser + PDF/notice parser + OCR fallback
+legal_review_status: required
+owner: team-ingest-core
+on_failure:
+  action: alert_and_isolate
+keyword_pack:
+  original:
+  - insolvenz
+  - insolvenzantrag
+  - eigenverwaltung
+  - redressement judiciaire
+  - liquidation judiciaire
+  - sauvegarde
+  raw: insolvenz; insolvenzantrag; eigenverwaltung; redressement judiciaire; liquidation
+    judiciaire; sauvegarde
+document_collection_profile: notice page; source PDF/attachment; filing notice; appointment
+  order; hearing notice; sale order/process docs; creditor notice
+company_info_profile: company name; registration no.; jurisdiction; sector; status;
+  registered office; debtor legal form; case no.; administrator/trustee; hearing/procedure
+  dates
+release_wave: release_1

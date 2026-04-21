@@ -1,0 +1,39 @@
+source_id: uk-opus-business-recovery
+name: Opus Business Recovery
+country: UK
+language: en
+tier: 3
+category: Insolvency Firm
+connector: unknown
+base_url: https://www.opusllp.com
+fetch_mode: Marketplace crawl + detail pages + attachment downloader
+schedule:
+  interval_minutes: null
+  sla_hours: 72
+  raw: Every 3 days / SLA 72h
+  timezone: Europe/Brussels
+politeness:
+  anti_bot_risk: Medium
+  respect_robots: true
+  min_delay_s: 3
+  max_delay_s: 8
+  concurrency: 1
+parser:
+  route: html
+  hint: Rule-based HTML parser + linked document extractor
+legal_review_status: pending
+owner: team-ingest-core
+on_failure:
+  action: alert_and_isolate
+keyword_pack:
+  original:
+  - bankruptcy
+  - insolvency
+  - restructuring
+  - administrator
+  - sale of business
+  raw: bankruptcy; insolvency; restructuring; administrator; sale of business
+document_collection_profile: notice page; source PDF/attachment
+company_info_profile: company name; registration no.; jurisdiction; sector; status;
+  registered office
+release_wave: release_1

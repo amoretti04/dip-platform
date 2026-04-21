@@ -1,0 +1,42 @@
+source_id: ksa-ministry-of-commerce-commercial-register
+name: Ministry of Commerce – Commercial Register
+country: KSA
+language: ar/en
+tier: 1
+category: Commercial Registry
+connector: http_scrape
+base_url: https://mc.gov.sa/en/eServices/Pages/default.aspx
+fetch_mode: Search/listing portal + linked notice/PDF fetch
+schedule:
+  interval_minutes: null
+  sla_hours: 12
+  raw: 2x daily / SLA 12h
+  timezone: Europe/Brussels
+politeness:
+  anti_bot_risk: High
+  respect_robots: true
+  min_delay_s: 3
+  max_delay_s: 8
+  concurrency: 1
+parser:
+  route: mixed
+  hint: Template HTML parser + PDF/notice parser + OCR fallback
+legal_review_status: required
+owner: team-ingest-core
+on_failure:
+  action: alert_and_isolate
+keyword_pack:
+  original:
+  - إفلاس
+  - إعادة هيكلة
+  - تعثر
+  - bankruptcy
+  - insolvency
+  - restructuring
+  raw: إفلاس; إعادة هيكلة; تعثر; bankruptcy; insolvency; restructuring
+document_collection_profile: notice page; source PDF/attachment; company extract;
+  insolvency filing extract; accounts/annual filing
+company_info_profile: company name; registration no.; jurisdiction; sector; status;
+  registered office; directors; shareholders/ownership; financial filing refs; insolvency
+  markers
+release_wave: release_1

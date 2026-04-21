@@ -1,0 +1,40 @@
+source_id: uae-central-bank-of-uae-financial-stability
+name: Central Bank of UAE – Financial Stability
+country: UAE
+language: ar/en
+tier: 2
+category: Central Bank Reports
+connector: unknown
+base_url: https://www.centralbank.ae/en/financial-stability
+fetch_mode: HTML site crawl + linked document fetch
+schedule:
+  interval_minutes: null
+  sla_hours: 24
+  raw: Daily / SLA 24h
+  timezone: Europe/Brussels
+politeness:
+  anti_bot_risk: Medium
+  respect_robots: true
+  min_delay_s: 3
+  max_delay_s: 8
+  concurrency: 1
+parser:
+  route: html
+  hint: Rule-based HTML parser + linked document extractor
+legal_review_status: pending
+owner: team-ingest-core
+on_failure:
+  action: alert_and_isolate
+keyword_pack:
+  original:
+  - إفلاس
+  - إعادة هيكلة
+  - تعثر
+  - bankruptcy
+  - insolvency
+  - restructuring
+  raw: إفلاس; إعادة هيكلة; تعثر; bankruptcy; insolvency; restructuring
+document_collection_profile: notice page; source PDF/attachment
+company_info_profile: company name; registration no.; jurisdiction; sector; status;
+  registered office
+release_wave: release_1

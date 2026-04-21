@@ -1,0 +1,19 @@
+groups:
+  - name: dip_source_health
+    rules:
+      - alert: DIPTier1SourceStale
+        expr: dip_source_is_stale{tier="1"} == 1
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Tier-1 source stale"
+          description: "Tier-1 source {{ $labels.source_id }} is stale and requires operator attention."
+      - alert: DIPTier1SourceNeverRun
+        expr: dip_source_is_never_run{tier="1"} == 1
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Tier-1 source never run"
+          description: "Tier-1 source {{ $labels.source_id }} has never completed a successful run."
